@@ -6,3 +6,8 @@ This repo ships skills in `.claude/skills/` (brainstorming executing-plans impec
 - **verification-before-completion** — test it before calling it done.
 - **impeccable** — any UI work: new screens, polish, `/impeccable audit`. Prefer it over frontend-design.
 
+## Model routing
+The main session runs on Sonnet (`.claude/settings.json`). Hand work to the subagents in `.claude/agents/`:
+- Searching, reading, lookups → **scout** (Haiku)
+- Building and fixing → **builder** (Sonnet)
+- Design, mystery bugs, auth/payments/security → **architect** (Opus) first, then **builder**
